@@ -1,0 +1,26 @@
+function searchBible() {
+    let query = document.getElementById('searchBox').value.toLowerCase();
+    let resultsDiv = document.getElementById('results');
+    resultsDiv.innerHTML = '';
+
+    bibleData.forEach(item => {
+        let text = (item.te || '') + ' ' + (item.en || '') + ' ' + (item.question || '') + ' ' + (item.answer_te || '') + ' ' + (item.answer_en || '');
+        if(text.toLowerCase().includes(query)) {
+            let div = document.createElement('div');
+            div.className = 'result-item';
+            
+            if(item.book) {
+                div.innerHTML = `<strong>${item.book} ${item.chapter}:${item.verse}</strong><br>TE: ${item.te}<br>EN: ${item.en}`;
+            } else if(item.question) {
+                div.innerHTML = `<strong>Q: ${item.question}</strong><br>TE: ${item.answer_te}<br>EN: ${item.answer_en}`;
+            }
+
+            resultsDiv.appendChild(div);
+        }
+    });
+}
+
+// PDF Export
+function saveAsPDF() {
+    window.print(); // simple offline PDF save
+}
